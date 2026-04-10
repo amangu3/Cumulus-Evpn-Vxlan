@@ -1,0 +1,77 @@
+name: evpn
+mgmt:
+  network: mgmt
+  ipv4-subnet: 172.20.20.0/24
+topology:
+  nodes:
+    Leaf01:
+      kind: cvx
+      image: networkop/cx:4.4.0
+      mgmt-ipv4: 172.20.20.71
+    Leaf02:
+      kind: cvx
+      image: networkop/cx:4.4.0
+      mgmt-ipv4: 172.20.20.164
+    Leaf03:
+      kind: cvx
+      image: networkop/cx:4.4.0
+      mgmt-ipv4: 172.20.20.53
+    Leaf04:
+      kind: cvx
+      image: networkop/cx:4.4.0
+      mgmt-ipv4: 172.20.20.67
+    Exit01:
+      kind: cvx
+      image: networkop/cx:4.4.0
+      mgmt-ipv4: 172.20.20.68
+    Exit02:
+      kind: cvx
+      image: networkop/cx:4.4.0
+      mgmt-ipv4: 172.20.20.224
+    Spine01:
+      kind: cvx
+      image: networkop/cx:4.4.0
+      mgmt-ipv4: 172.20.20.65
+    Spine02:
+      kind: cvx
+      image: networkop/cx:4.4.0
+      mgmt-ipv4: 172.20.20.232
+    Server01:
+      kind: linux
+      image: alpine:latest
+      mgmt-ipv4: 172.20.20.239
+    Server02:
+      kind: linux
+      image: alpine:latest
+      mgmt-ipv4: 172.20.20.125
+    Server03:
+      kind: linux
+      image: alpine:latest
+      mgmt-ipv4: 172.20.20.10
+    Server04:
+      kind: linux
+      image: alpine:latest
+      mgmt-ipv4: 172.20.20.143
+  links:
+    - endpoints: ["Leaf01:swp1", "Leaf02:swp1"]
+    - endpoints: ["Leaf01:swp2", "Spine01:swp1"]
+    - endpoints: ["Leaf01:swp3", "Spine02:swp1"]
+    - endpoints: ["Leaf01:swp4", "Server01:eth1"]
+    - endpoints: ["Leaf01:swp5", "Server02:eth1"]
+    - endpoints: ["Leaf02:swp2", "Spine01:swp2"]
+    - endpoints: ["Leaf02:swp3", "Spine02:swp2"]
+    - endpoints: ["Leaf02:swp4", "Server01:eth2"]
+    - endpoints: ["Leaf02:swp5", "Server02:eth2"]
+    - endpoints: ["Leaf03:swp1", "Leaf04:swp1"]
+    - endpoints: ["Leaf03:swp2", "Spine01:swp3"]
+    - endpoints: ["Leaf03:swp3", "Spine02:swp3"]
+    - endpoints: ["Leaf03:swp4", "Server03:eth1"]
+    - endpoints: ["Leaf03:swp5", "Server04:eth1"]
+    - endpoints: ["Leaf04:swp2", "Spine01:swp4"]
+    - endpoints: ["Leaf04:swp3", "Spine02:swp4"]
+    - endpoints: ["Leaf04:swp4", "Server03:eth2"]
+    - endpoints: ["Leaf04:swp5", "Server04:eth2"]
+    - endpoints: ["Exit01:swp1", "Spine01:swp5"]
+    - endpoints: ["Exit01:swp2", "Spine02:swp5"]
+    - endpoints: ["Exit02:swp1", "Spine01:swp6"]
+    - endpoints: ["Exit02:swp2", "Spine02:swp6"]

@@ -1,0 +1,109 @@
+name: evpn
+mgmt:
+  network: mgmt
+  ipv4-subnet: 172.20.20.0/24
+topology:
+  nodes:
+    Leaf01:
+      kind: cvx
+      image: networkop/cx:4.4.0
+      mgmt-ipv4: 172.20.20.71
+      binds:
+      - config/Leaf01/interfaces:/etc/network/interfaces
+      - config/Leaf01/daemons:/etc/frr/daemons
+      - config/Leaf01/frr.conf:/etc/frr/frr.conf
+    Leaf02:
+      kind: cvx
+      image: networkop/cx:4.4.0
+      mgmt-ipv4: 172.20.20.164
+      binds:
+      - config/Leaf02/interfaces:/etc/network/interfaces
+      - config/Leaf02/daemons:/etc/frr/daemons
+      - config/Leaf02/frr.conf:/etc/frr/frr.conf
+    Leaf03:
+      kind: cvx
+      image: networkop/cx:4.4.0
+      mgmt-ipv4: 172.20.20.53
+      binds:
+      - config/Leaf03/interfaces:/etc/network/interfaces
+      - config/Leaf03/daemons:/etc/frr/daemons
+      - config/Leaf03/frr.conf:/etc/frr/frr.conf
+    Leaf04:
+      kind: cvx
+      image: networkop/cx:4.4.0
+      mgmt-ipv4: 172.20.20.67
+      binds:
+      - config/Leaf04/interfaces:/etc/network/interfaces
+      - config/Leaf04/daemons:/etc/frr/daemons
+      - config/Leaf04/frr.conf:/etc/frr/frr.conf
+    Exit01:
+      kind: cvx
+      image: networkop/cx:4.4.0
+      mgmt-ipv4: 172.20.20.68
+      binds:
+      - config/Exit01/interfaces:/etc/network/interfaces
+      - config/Exit01/daemons:/etc/frr/daemons
+      - config/Exit01/frr.conf:/etc/frr/frr.conf
+    Exit02:
+      kind: cvx
+      image: networkop/cx:4.4.0
+      mgmt-ipv4: 172.20.20.224
+      binds:
+      - config/Exit02/interfaces:/etc/network/interfaces
+      - config/Exit02/daemons:/etc/frr/daemons
+      - config/Exit02/frr.conf:/etc/frr/frr.conf
+    Spine01:
+      kind: cvx
+      image: networkop/cx:4.4.0
+      mgmt-ipv4: 172.20.20.65
+      binds:
+      - config/Spine01/interfaces:/etc/network/interfaces
+      - config/Spine01/daemons:/etc/frr/daemons
+      - config/Spine01/frr.conf:/etc/frr/frr.conf
+    Spine02:
+      kind: cvx
+      image: networkop/cx:4.4.0
+      mgmt-ipv4: 172.20.20.232
+      binds:
+      - config/Spine02/interfaces:/etc/network/interfaces
+      - config/Spine02/daemons:/etc/frr/daemons
+      - config/Spine02/frr.conf:/etc/frr/frr.conf
+    Server01:
+      kind: linux
+      image: alpine:latest
+      mgmt-ipv4: 172.20.20.239
+    Server02:
+      kind: linux
+      image: alpine:latest
+      mgmt-ipv4: 172.20.20.125
+    Server03:
+      kind: linux
+      image: alpine:latest
+      mgmt-ipv4: 172.20.20.10
+    Server04:
+      kind: linux
+      image: alpine:latest
+      mgmt-ipv4: 172.20.20.143
+  links:
+    - endpoints: ["Leaf01:swp1", "Leaf02:swp1"]
+    - endpoints: ["Leaf01:swp2", "Spine01:swp1"]
+    - endpoints: ["Leaf01:swp3", "Spine02:swp1"]
+    - endpoints: ["Leaf01:swp4", "Server01:eth1"]
+    - endpoints: ["Leaf01:swp5", "Server02:eth1"]
+    - endpoints: ["Leaf02:swp2", "Spine01:swp2"]
+    - endpoints: ["Leaf02:swp3", "Spine02:swp2"]
+    - endpoints: ["Leaf02:swp4", "Server01:eth2"]
+    - endpoints: ["Leaf02:swp5", "Server02:eth2"]
+    - endpoints: ["Leaf03:swp1", "Leaf04:swp1"]
+    - endpoints: ["Leaf03:swp2", "Spine01:swp3"]
+    - endpoints: ["Leaf03:swp3", "Spine02:swp3"]
+    - endpoints: ["Leaf03:swp4", "Server03:eth1"]
+    - endpoints: ["Leaf03:swp5", "Server04:eth1"]
+    - endpoints: ["Leaf04:swp2", "Spine01:swp4"]
+    - endpoints: ["Leaf04:swp3", "Spine02:swp4"]
+    - endpoints: ["Leaf04:swp4", "Server03:eth2"]
+    - endpoints: ["Leaf04:swp5", "Server04:eth2"]
+    - endpoints: ["Exit01:swp1", "Spine01:swp5"]
+    - endpoints: ["Exit01:swp2", "Spine02:swp5"]
+    - endpoints: ["Exit02:swp1", "Spine01:swp6"]
+    - endpoints: ["Exit02:swp2", "Spine02:swp6"]
